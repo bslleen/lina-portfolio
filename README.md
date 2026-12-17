@@ -53,7 +53,7 @@ npm run og        # needs Google Chrome; set CHROME_PATH to use another Chromium
 
 ```
 src/
-  data/projects.ts    the six project cards. Every claim comes from that repo's README or code
+  data/projects.ts    the project cards. Every claim comes from that repo's README or code
   data/site.ts        name, contact links, meta description
   layouts/Base.astro  <head>: meta and Open Graph tags, fonts, theme bootstrapping
   components/         Masthead, ThemeToggle, Section (§ headings), ProjectCard

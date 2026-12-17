@@ -18,7 +18,8 @@ export interface Project {
   /** Two or three bullets: what it shows. */
   points: string[];
   tags: string[];
-  repo: string;
+  /** Omitted for projects whose code is private. */
+  repo?: string;
   /** Only set when the live URL was checked and responds. */
   live?: { href: string; label: string };
   /** Optional media: a light still, and an animation loaded on request. */
@@ -124,5 +125,19 @@ export const projects: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Vercel'],
     repo: gh('lex'),
     live: { href: 'https://lex-six-lilac.vercel.app', label: 'Live app' },
+  },
+  {
+    name: 'E. Ashworth Archive',
+    kind: 'Creative build',
+    year: 2026,
+    summary:
+      'A Victorian literary archive for a writer’s work, built to feel like a library that remembers you.',
+    points: [
+      'A chapter-by-chapter reading experience, two themes, ambient sound and drifting dust, with page transitions in Framer Motion.',
+      'A secret room behind a hidden keyboard trigger and Firebase sign-in, holding letters to the future that only open on the date they are addressed to.',
+      'A full admin CMS for publishing works and chapters, backed by Firestore and Firebase Storage.',
+    ],
+    tags: ['React', 'Vite', 'Firebase', 'Framer Motion', 'Vercel'],
+    live: { href: 'https://wp-jet-three.vercel.app', label: 'Live site' },
   },
 ];

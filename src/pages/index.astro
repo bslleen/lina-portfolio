@@ -69,17 +69,6 @@ const year = new Date().getFullYear();
     <Section id="work" number="01" label="Projects" title="Selected Work">
       <div class="catalog">
         {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
-        <aside class="blank-card" aria-label="Next project" data-reveal>
-          <p class="blank-card__strip mono">
-            <span>No. {String(projects.length + 1).padStart(2, '0')}</span>
-            <span>In progress</span>
-          </p>
-          <p class="blank-card__title">This card is still blank.</p>
-          <p class="blank-card__text">
-            The next project is on the desk. GitHub shows what I’m building right now.
-          </p>
-          <p class="mono blank-card__link"><a href={site.github} rel="noopener">github.com/bslleen<span aria-hidden="true"> ↗</span></a></p>
-        </aside>
       </div>
     </Section>
 
@@ -220,41 +209,6 @@ const year = new Date().getFullYear();
     .catalog > :global(.card--wide) {
       grid-column: 1 / -1;
     }
-  }
-
-  .blank-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: 0 clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
-    border: 1px dashed var(--rule-strong);
-    color: var(--ink-soft);
-  }
-  .blank-card__strip {
-    display: flex;
-    justify-content: space-between;
-    margin-inline: calc(-1 * clamp(1.25rem, 3vw, 2rem));
-    padding: 0.55rem 1.25rem;
-    border-bottom: 2px solid var(--rule);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .blank-card__title {
-    margin-top: 1rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
-    font-style: italic;
-    color: var(--ink);
-  }
-  .blank-card__link {
-    margin-top: auto;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .blank-card__link a {
-    display: inline-block;
-    padding-block: 0.6rem;
-    background-position: 0 calc(100% - 0.45rem);
   }
 
   /* Skills */

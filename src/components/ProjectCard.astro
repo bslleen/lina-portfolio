@@ -13,7 +13,7 @@ interface Props {
 }
 const { project: p, index } = Astro.props;
 const number = String(index + 1).padStart(2, '0');
-const headingId = `project-${p.name}`;
+const headingId = `project-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 ---
 
 <article class:list={['card', { 'card--wide': p.media }]} aria-labelledby={headingId} data-reveal>
@@ -41,7 +41,14 @@ const headingId = `project-${p.name}`;
       </ul>
 
       <p class="card__links mono">
-        <a href={p.repo} rel="noopener">Repository<span aria-hidden="true"> ↗</span></a>
+        {
+          p.repo && (
+            <a href={p.repo} rel="noopener">
+              Repository
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          )
+        }
         {
           p.live && (
             <a href={p.live.href} rel="noopener">
