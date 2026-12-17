@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- An ink "L" on paper, with a rust full stop. -->
+  <rect width="64" height="64" fill="#F4EFE6"/>
+  <path fill="#1E1B18" d="M12 9h21v3.5h-5.5V50H38v-8.5h3.5V54H12v-3.5h5.5v-38H12z"/>
+  <rect x="45" y="46.5" width="7.5" height="7.5" fill="#A3452B"/>
+</svg>
