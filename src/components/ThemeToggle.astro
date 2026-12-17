@@ -1,0 +1,49 @@
+---
+/**
+ * "☀ day / ☾ night shift" switch. One button; aria-pressed reports whether the
+ * night shift is on. The accessible name is the visible text, "Theme: day / night shift". The active half is underlined in the accent color.
+ */
+---
+
+<button class="toggle" type="button" data-theme-toggle aria-pressed="false">
+  <span class="visually-hidden">Theme:</span>
+  <span class="toggle__half toggle__day"><span aria-hidden="true">☀</span> day</span>
+  <span class="toggle__slash" aria-hidden="true">/</span>
+  <span class="toggle__half toggle__night"><span aria-hidden="true">☾</span> night shift</span>
+</button>
+
+<style>
+  .toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    min-height: 2.75rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .toggle__half {
+    color: var(--ink-soft);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .toggle__slash {
+    color: var(--rule-strong);
+  }
+  .toggle[aria-pressed='false'] .toggle__day,
+  .toggle[aria-pressed='true'] .toggle__night {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+  .toggle:hover .toggle__half {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+/**
+ * One project as a library catalog card: a header strip (catalog number,
+ * kind, year), the rust rule found at the top of real index cards, then
+ * title, summary, "what it shows", tags in mono, and links.
+ * Cards with media are laid out wide, with the figure beside the text.
+ */
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project: p, index } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const headingId = `project-${p.name}`;
+---
+
+<article class:list={['card', { 'card--wide': p.media }]} aria-labelledby={headingId} data-reveal>
+  <header class="card__strip mono">
+    <span>No. {number}</span>
+    <span class="card__kind">{p.kind}</span>
+    <span>{p.year}</span>
+  </header>
+
+  <div class="card__body">
+    <div class="card__text">
+      <h3 class="card__title" id={headingId}>
+        {p.name}
+        {p.alias && <span class="card__alias">“{p.alias}”</span>}
+      </h3>
+      <p class="card__summary">{p.summary}</p>
+
+      <p class="card__label smallcaps">What it shows</p>
+      <ul class="card__points">
+        {p.points.map((point) => <li>{point}</li>)}
+      </ul>
+
+      <ul class="card__tags mono" role="list" aria-label="Tech">
+        {p.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+
+      <p class="card__links mono">
+        <a href={p.repo} rel="noopener">Repository<span aria-hidden="true"> ↗</span></a>
+        {
+          p.live && (
+            <a href={p.live.href} rel="noopener">
+              {p.live.label}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          )
+        }
+      </p>
+    </div>
+
+    {
+      p.media && (
+        <figure class="card__figure">
+          <img
+            src={p.media.poster}
+            srcset={`${p.media.posterSmall} 480w, ${p.media.poster} 720w`}
+            sizes="(min-width: 960px) 600px, calc(100vw - 5rem)"
+            alt={p.media.alt}
+            width={p.media.width}
+            height={p.media.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="mono">
+            <span>Fig. {number} — the baseline scenario, replayed.</span>
+            <button type="button" class="card__play" data-play={p.media.animation} data-poster={p.media.poster} aria-pressed="false">
+              <span aria-hidden="true">▶</span> <span data-label>Play replay</span>
+            </button>
+          </figcaption>
+        </figure>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule-strong);
+    transition: background-color 0.4s var(--ease);
+  }
+  .card__strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1.25rem;
+    color: var(--ink-soft);
+    /* the red line at the top of a catalog card */
+    border-bottom: 2px solid var(--accent);
+  }
+  .card__kind {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .card__body {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
+    flex: 1;
+  }
+  .card__text {
+    display: flex;
+    flex-direction: column;
+  }
+  .card__title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-variation-settings: 'opsz' 96;
+    overflow-wrap: anywhere;
+  }
+  .card__alias {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.55em;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .card__summary {
+    margin-top: 0.9rem;
+    font-size: 1.08em;
+    max-width: var(--measure);
+  }
+  .card__label {
+    margin-top: 1.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--rule);
+    color: var(--ink-soft);
+  }
+  .card__points {
+    margin-top: 0.6rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    max-width: var(--measure);
+    font-size: 0.95em;
+  }
+  .card__points li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .card__points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 1.4rem;
+    color: var(--tag);
+  }
+  .card__tags li::before {
+    content: '#';
+    opacity: 0.6;
+  }
+  .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .card__links a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    background-position: 0 calc(100% - 0.45rem);
+  }
+
+  /* Figure (wide cards only) */
+  .card__figure {
+    align-self: start;
+  }
+  .card__figure img {
+    width: 100%;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+  }
+  .card__figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .card__play {
+    min-height: 2.75rem;
+    padding: 0 0.1rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card__play:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 960px) {
+    .card--wide .card__body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 2.5rem;
+    }
+  }
+</style>

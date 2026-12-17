@@ -1,0 +1,90 @@
+---
+/** Top bar: monogram, section links and the theme toggle. Sticks to the top. */
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="masthead__mark" href="#top">
+      <span class="masthead__monogram">L.B.</span>
+      <span class="masthead__issue mono">The Night Shift</span>
+      <span class="visually-hidden">— Lina Boussiala, back to top</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul role="list" class="masthead__nav">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 0.4s var(--ease);
+  }
+  .masthead__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3.75rem;
+  }
+  .masthead__mark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    background-image: none;
+  }
+  .masthead__monogram {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .masthead__issue {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  nav {
+    margin-left: auto;
+  }
+  .masthead__nav {
+    display: flex;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .masthead__nav a {
+    background-size: 0% 1px;
+  }
+  .masthead__nav a:hover {
+    background-size: 100% 1px;
+    animation: none;
+  }
+
+  /* Mobile: the section links move out (the page is short and linear),
+     the toggle stays in reach. */
+  @media (max-width: 760px) {
+    nav,
+    .masthead__issue {
+      display: none;
+    }
+    .masthead__inner {
+      justify-content: space-between;
+    }
+  }
+</style>
