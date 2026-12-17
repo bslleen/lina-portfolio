@@ -1,116 +1,74 @@
-# Lina — Personal Portfolio
+# The Night Shift — Lina Boussiala's portfolio
 
-A personal portfolio and writing space built with React and Vite. Atmospheric design with a lavender palette, custom cursor, animated rain canvas, and client-side article routing.
+Personal site of Lina Boussiala, a computer science student who builds simulations, data pipelines and backends.
 
-**Live:** [deployed on Vercel]
+**Live:** https://m-eight-green.vercel.app
 
----
+<!-- Screenshot placeholder: day and night shift themes, desktop and mobile -->
 
-## Stack
+## Design
 
-- **React 19** + **Vite 7**
-- **React Router v7** — client-side routing for article pages
-- **Tailwind CSS v4** (via `@tailwindcss/vite`)
-- **Cormorant Garamond** + **IM Fell English** — Google Fonts
-- Deployed on **Vercel**
+An old library catalog crossed with an editorial magazine. Projects are index cards: a catalog number, a rust rule like the one on real index cards, the summary, what the project shows, and tags in a typewriter font.
 
----
+| | Day | Night shift |
+|---|---|---|
+| Paper | `#F4EFE6` | `#15130F` |
+| Ink | `#1E1B18` | `#EDE6D8` |
+| Accent (rust) | `#A3452B` | `#D2673F` |
+| Tags (olive) | `#6B6B3F` | `#A9A86F` |
 
-## Project Structure
+- **Type:** Fraunces for headings, Source Serif 4 for body text, JetBrains Mono for labels, tags and dates. All three are self-hosted through Fontsource; nothing loads from a third party.
+- **Details:** a fixed paper-grain layer (an inline SVG noise tile), thin rules, small-caps section labels numbered `§ 01` to `§ 04`, sharp corners.
+- **Theme:** follows `prefers-color-scheme` until the visitor uses the ☀ day / ☾ night shift toggle, which is then remembered in `localStorage`. A small inline script sets the theme before first paint, so there is no flash.
+- **Motion:** sections fade in as they scroll into view, and link underlines draw themselves in on hover. Both are switched off under `prefers-reduced-motion`.
 
-```
-src/
-├── components/
-│   ├── Cursor.jsx          # Custom dot + ring cursor (hidden on touch devices)
-│   ├── RainCanvas.jsx      # Animated rain (120 drops, pauses when tab hidden)
-│   ├── Clouds.jsx          # Drifting cloud layers
-│   ├── Moon.jsx            # Fixed moon with glow + pulse animation
-│   ├── Navbar.jsx          # Fixed nav with mobile hamburger dropdown
-│   └── ScrollReveal.jsx    # IntersectionObserver reveal wrapper
-├── sections/
-│   ├── Hero.jsx
-│   ├── Projects.jsx
-│   ├── Writing.jsx
-│   ├── About.jsx
-│   ├── Contact.jsx
-│   └── Footer.jsx
-├── pages/
-│   └── ArticlePage.jsx     # Article template — reads from data/writing.js
-├── data/
-│   ├── projects.js         # Edit here to add/update projects
-│   └── writing.js          # Edit here to add/update articles
-├── hooks/
-│   ├── useCursor.js
-│   └── useScrollReveal.js
-└── styles/
-    └── global.css
-```
+## Tech stack
 
----
+[Astro](https://astro.build) (static output) · plain CSS with custom properties · TypeScript · Vercel
 
-## Local Development
+The page ships as static HTML. The only client JavaScript is in `src/scripts/main.ts`: the theme toggle, the scroll fade-in, the replay button on the simulation figure, and a short note in the browser console.
+
+## Run it locally
+
+Requires Node.js 22.12 or newer.
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # production build → dist/
-npm run preview   # preview the build locally
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/ locally
 ```
 
----
+### Regenerating the images
 
-## Adding a New Project
+`public/og.png`, `public/favicon-32.png` and `public/apple-touch-icon.png` are rendered from HTML with the site's own fonts:
 
-Open `src/data/projects.js` and add an entry to the array:
-
-```js
-{
-  id: 5,
-  number: '05',
-  title: ['Project', 'Name'],      // two lines displayed on the card
-  description: 'What it does.',
-  tags: ['React', 'Go'],
-  url: 'https://your-project-url',
-}
+```bash
+npm run og        # needs Google Chrome; set CHROME_PATH to use another Chromium
 ```
 
-The Projects section renders directly from this array — no other files need to change.
+`public/favicon.svg` is hand-written and is the source for the PNG icons.
 
----
+## Project structure
 
-## Adding a New Article
-
-Open `src/data/writing.js` and add an entry:
-
-```js
-{
-  date: 'Jul 2026',
-  title: 'Your article title',
-  subtitle: 'A short subtitle shown in the list',
-  slug: 'your-article-title',           // becomes /writing/your-article-title
-  body: `First paragraph.
-
-Second paragraph.`,                      // blank line between paragraphs
-  projectName: 'Related Project',
-  projectUrl: 'https://...',
-}
+```
+src/
+  data/projects.ts    the six project cards. Every claim comes from that repo's README or code
+  data/site.ts        name, contact links, meta description
+  layouts/Base.astro  <head>: meta and Open Graph tags, fonts, theme bootstrapping
+  components/         Masthead, ThemeToggle, Section (§ headings), ProjectCard
+  pages/index.astro   the page: hero, projects, skills, about, contact
+  pages/404.astro
+  styles/global.css   design tokens (both themes), base type, buttons, motion
+  scripts/main.ts     all client-side JavaScript
+public/               favicon, Open Graph image, project media
+scripts/og-image.mjs  renders the PNG images
 ```
 
-The Writing section links automatically. The article page is generated from this data — no new files or routes needed.
+### Updating a project
 
----
+Edit its entry in `src/data/projects.ts`. Keep the rule the file states: copy facts from the project's repository, and only add a live link after checking that it responds.
 
-## Routes
+## Deployment
 
-| Path | Page |
-|---|---|
-| `/` | Portfolio (Hero, Projects, Writing, About, Contact) |
-| `/writing/:slug` | Article page |
-
-`vercel.json` rewrites all paths to `/` so direct URL access and page refresh work correctly on Vercel.
-
----
-
-## Contact
-
-[bslleen@icloud.com](mailto:bslleen@icloud.com) · [github.com/bslleen](https://github.com/bslleen)
+Vercel builds the site from `main` on every push. `vercel.json` pins the framework to Astro, the build command and the `dist/` output folder.
