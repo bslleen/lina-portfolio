@@ -47,7 +47,7 @@ p{margin-top:auto;font-size:34px;line-height:1.3;max-width:900px;font-variation-
 </style></head><body>
 <div class="top"><span><b>§</b> The Night Shift</span><span>Portfolio</span></div>
 <h1>Lina <em>Boussiala</em></h1>
-<p>Simulations, data pipelines and backends — and Kafka after midnight.</p>
+<p>Simulations, data pipelines and backends.</p>
 <div class="rule"></div>
 </body></html>`;
 

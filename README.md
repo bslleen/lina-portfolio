@@ -26,7 +26,7 @@ An old library catalog crossed with an editorial magazine. Projects are index ca
 
 [Astro](https://astro.build) (static output) · plain CSS with custom properties · TypeScript · Vercel
 
-The page ships as static HTML. The only client JavaScript is in `src/scripts/main.ts`: the theme toggle, the scroll fade-in, the replay button on the simulation figure, and a short note in the browser console.
+The page ships as static HTML. The only client JavaScript is in `src/scripts/main.ts`: the theme toggle, the scroll fade-in, the replay button on the simulation figure, and a one-line hello in the browser console.
 
 ## Run it locally
 

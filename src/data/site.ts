@@ -3,7 +3,7 @@ export const site = {
   name: 'Lina Boussiala',
   title: 'Lina Boussiala — simulations, data pipelines and backends',
   description:
-    'Computer science student. I build simulations, data pipelines and backends — and read Kafka after midnight.',
+    'Computer science student. I build simulations, data pipelines and backends.',
   email: 'bslleena@gmail.com',
   github: 'https://github.com/bslleen',
   linkedin: 'https://www.linkedin.com/in/lina-boussiala-938831345',

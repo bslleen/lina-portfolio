@@ -58,7 +58,7 @@ export const projects: Project[] = [
     summary:
       'Point it at a careers page and it finds every job posting, scrapes it, normalizes it into fields and scores it against what you are looking for.',
     points: [
-      'Crawl → scrape → normalize → score, following pagination. Reads schema.org JobPosting data first, then falls back to English and German heuristics.',
+      'Crawl → scrape → normalize → score, following pagination. Uses schema.org JobPosting data first, then falls back to English and German heuristics.',
       'Rule-based scoring against saved criteria profiles, with optional AI re-ranking that only switches on with your own API key.',
       'Runs entirely locally on one SQLite file, browsed in a server-rendered Flask UI. Tests use canned HTML fixtures and never touch the network.',
     ],
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     summary:
       'A Victorian literary archive for a writer’s work, built to feel like a library that remembers you.',
     points: [
-      'A chapter-by-chapter reading experience, two themes, ambient sound and drifting dust, with page transitions in Framer Motion.',
+      'Works published chapter by chapter, with two themes, ambient sound, drifting dust and page transitions in Framer Motion.',
       'A secret room behind a hidden keyboard trigger and Firebase sign-in, holding letters to the future that only open on the date they are addressed to.',
       'A full admin CMS for publishing works and chapters, backed by Firestore and Firebase Storage.',
     ],

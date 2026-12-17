@@ -51,8 +51,7 @@ const year = new Date().getFullYear();
       </h1>
       <div class="hero__foot">
         <p class="hero__line">
-          Computer science student. I build simulations, data pipelines and backends — and read Kafka
-          after midnight.
+          Computer science student. I build simulations, data pipelines and backends.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#work">View projects</a>
@@ -61,7 +60,7 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <p class="hero__margin mono" aria-hidden="true">
-        day: builds<br />night: reads
+        day: builds<br />night: debugs
       </p>
     </section>
 
@@ -87,7 +86,7 @@ const year = new Date().getFullYear();
     </Section>
 
     <!-- § 03 About -------------------------------------------------------- -->
-    <Section id="about" number="03" label="About" title="By day, by night">
+    <Section id="about" number="03" label="About" title="About">
       <div class="about" data-reveal>
         <p class="about__lead">
           I’m a computer science student who likes building things end to end: the model, the pipeline
@@ -97,10 +96,6 @@ const year = new Date().getFullYear();
           I’m drawn to simulation and data because they let you ask a system “what if?” and get an
           answer with error bars instead of an opinion.
         </p>
-        <p>
-          Off the clock I read a lot — Kafka for the paperwork, Dostoevsky for the guilt, Marcus
-          Aurelius for the patience. All three turn out to be useful when debugging.
-        </p>
       </div>
     </Section>
 
@@ -108,7 +103,7 @@ const year = new Date().getFullYear();
     <Section id="contact" number="04" label="Contact" title="Leave a note">
       <div class="contact" data-reveal>
         <p class="contact__intro">
-          Internships, projects, or a book recommendation — my inbox is open, day shift or night.
+          Internships, projects or collaborations — my inbox is open.
         </p>
         <a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a>
         <ul class="contact__list mono" role="list">
@@ -121,7 +116,6 @@ const year = new Date().getFullYear();
 
   <footer class="footer">
     <div class="wrap footer__inner mono">
-      <p class="footer__line">Written in code, at night.</p>
       <p>© {year} {site.name}</p>
     </div>
   </footer>
@@ -301,12 +295,5 @@ const year = new Date().getFullYear();
     gap: 0.5rem 2rem;
     padding-block: 1.75rem 2.5rem;
     color: var(--ink-soft);
-  }
-  .footer__line {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1rem;
-    letter-spacing: 0;
-    color: var(--ink);
   }
 </style>

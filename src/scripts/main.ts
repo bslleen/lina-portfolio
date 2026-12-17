@@ -3,7 +3,7 @@
  *  1. the day / night shift toggle,
  *  2. a gentle fade-in as sections scroll into view,
  *  3. the "play replay" button on project media,
- *  4. a note for whoever opens the dev tools.
+ *  4. a short hello in the browser console.
  */
 
 // 1. Theme toggle ---------------------------------------------------------
@@ -75,13 +75,5 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-play]')
   });
 }
 
-// 4. For the curious -------------------------------------------------------
-console.log(
-  '%cYou found the back office.',
-  'font: 600 15px Georgia, serif; color: #a3452b',
-);
-console.log(
-  'The night shift keeps the lamps low and the logs honest.\n' +
-    'Nothing is hidden here except a few unpaid hours of sleep.\n' +
-    'The source is open: https://github.com/bslleen/lina-portfolio  — L.',
-);
+// 4. Console hello -------------------------------------------------------
+console.log('Hi! The source for this site is on GitHub: https://github.com/bslleen/lina-portfolio');
